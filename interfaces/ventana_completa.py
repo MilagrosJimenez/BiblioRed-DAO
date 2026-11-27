@@ -92,13 +92,8 @@ class VentanaCompleta(VentanaFlet):
                 ("Reportes", "BAR_CHART_OUTLINED", self._mostrar_reportes),
             ])
         ]
-        controles = [
-            ft.Container(
-                content=ft.Text("ESPACIO DE TRABAJO", size=11,
-                                weight=ft.FontWeight.BOLD, color="#B3CEE8"),
-                padding=ft.Padding.only(left=13, top=6, bottom=10)
-            )
-        ]
+        controles = []
+
         for grupo, opciones in grupos:
             controles.append(
                 ft.Container(
@@ -115,7 +110,7 @@ class VentanaCompleta(VentanaFlet):
                         ft.Text(nombre, size=12, color="#D6E5F4", expand=True,
                                 weight=ft.FontWeight.W_500)
                     ], spacing=11),
-                    padding=ft.Padding.symmetric(horizontal=13, vertical=10),
+                    padding=ft.Padding.symmetric(horizontal=13, vertical=8),
                     bgcolor=AZUL_OSCURO,
                     border_radius=10,
                     on_click=lambda e, n=nombre, f=accion: self._ir_a(n, f),
